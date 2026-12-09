@@ -5,5 +5,12 @@ data "aws_servicecatalog_product" "servicecatalog_product_lookup" {
   accept_language = each.value.accept_language
   region          = each.value.region
   tags            = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
